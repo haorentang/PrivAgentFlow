@@ -1,0 +1,20 @@
+flowchart TD
+%% Nodes
+START["START"]
+NODE1["subquery"]
+END["END"]
+%% Edges
+START --> NODE1
+NODE1 --> END
+
+%% Styles
+classDef RetrieveNode fill:#d0e1f9,stroke:#4378a2,stroke-width:2px;
+classDef ReasoningNode fill:#f9c2c2,stroke:#c23737,stroke-width:2px;
+classDef ReviewNode fill:#f9e4b7,stroke:#b99b37,stroke-width:2px;
+classDef NavigateNode fill:#e2e2f2,stroke:#6a6ab2,stroke-width:2px;
+classDef PostNode fill:#d8f2e0,stroke:#4a9e6f,stroke-width:2px;
+classDef WriteNode fill:#f9e5d0,stroke:#d28c45,stroke-width:2px;
+classDef VerifyNode fill:#f2d0f2,stroke:#a245a2,stroke-width:2px;
+%% Assign classes
+class NODE1 PostNode
+
