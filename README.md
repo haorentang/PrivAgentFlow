@@ -2,6 +2,8 @@
 
 Code for our paper, accepted to **Findings of EMNLP 2026**.
 
+**Project page (with interactive demo):** https://claude.ai/code/artifact/4193fd4e-41e8-4c2f-8dc7-b73c5662feba
+
 A privacy-preserving web-agent framework (internal codename: PrivacyMermaid). An LLM planner decomposes each task into a Mermaid
 workflow graph of typed building nodes; the graph is compiled to a LangGraph program and
 executed against a WebArena-style browser environment. A node-level memory module learns, from
