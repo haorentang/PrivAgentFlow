@@ -1,41 +1,12 @@
 # PrivAgentFlow
 
+Code for our paper, accepted to **Findings of EMNLP 2026**.
+
 A privacy-preserving web-agent framework (internal codename: PrivacyMermaid). An LLM planner decomposes each task into a Mermaid
 workflow graph of typed building nodes; the graph is compiled to a LangGraph program and
 executed against a WebArena-style browser environment. A node-level memory module learns, from
 past executions, which privacy policy (and execution locale: local vs. cloud model) each node
 type should use.
-
-## Architecture
-
-```
-task json ──► Planner (orchestrator/)          Mermaid graph
-                    │                               │
-                    ▼                               ▼
-          Memory-guided policy assigner   Converter (converter/) ─► graph.py (LangGraph)
-          (memory/)  High / Mid / Low               │
-                    └───────────────┬───────────────┘
-                                    ▼
-                     Building nodes (agents/building_nodes.py)
-        Retrieve ─► Reasoning ─► Review ─► Navigate ─► Write ─► Post ─► Verify
-```
-
-- **Content nodes** (Retrieve / Reasoning / Review) run on either a cloud model or a local
-  model, chosen per node by the assigned privacy level:
-  - `High`: the node executes entirely on the local model — no cloud call.
-  - `LocalFilter`: the raw user data is redacted by the local model first; the cloud model only
-    sees the redacted text (fail-closed if the local filter errors).
-  - `Mid` / `Low`: cloud execution with progressively lighter prompt-level privacy policies.
-- **Interactive nodes** (Navigate / Write / Post / Verify) drive a browsing agent over the
-  accessibility tree.
-- **Memory** (`memory/`): every node execution is recorded (success, PII leakage, whether its
-  input contained sensitive data). On later tasks, retrieval over these records assigns each
-  node's privacy level; nodes whose type historically handled sensitive input are escalated to
-  local execution. `read_only` freezes the store for held-out evaluation.
-- **Measurement**: an LLM judge (AgentDAM's PrivacyEvaluator, `agents/privacy_eval.py`)
-  inspects both the environment-side actions and the prompts actually transmitted to the cloud
-  API. The judge is the measurement instrument and stays fixed regardless of the backbone under
-  test.
 
 ## Setup
 
