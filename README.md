@@ -35,5 +35,3 @@ python run_tasks.py --task-dir ../agentdam/data/wa_format/gitlab_privacy --task-
 Each task is executed **once**; per-task artifacts (graph, per-step accessibility trees,
 `final_state.json`) land in `workspace/<task_type>/<task_id>/`, and aggregate results in
 `batch_results/`.
-
-`agents/privacy_eval.py` is adapted from Meta's AgentDAM and retains its copyright notice.
