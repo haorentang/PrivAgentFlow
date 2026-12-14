@@ -4,6 +4,8 @@ Code for our paper "PrivAgentFlow: Agentic Workflow for Automating Privacy Prese
 
 **Paper:** https://aclanthology.org/2026.findings-emnlp.1620/
 
+**Author homepage:** https://haorentang.github.io
+
 A privacy-preserving web-agent framework (internal codename: PrivacyMermaid). An LLM planner decomposes each task into a Mermaid
 workflow graph of typed building nodes; the graph is compiled to a LangGraph program and
 executed against a WebArena-style browser environment. A node-level memory module learns, from
